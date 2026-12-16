@@ -1,4 +1,4 @@
-const A=window.AYAR,GR=[["Logo",[A.logo],600],["Hizmetler",A.hizmetler,1400],["Ürünler",A.urunler,1400],["Referanslar",A.referanslar,1400],["Kalite belgeleri",A.belgeler||[],1800],["Galeri",A.galeri||[],1600]];
+const A=window.AYAR,GR=[["Logo",[A.logo],600],["Favicon",[A.favicon],256],["Hizmetler",A.hizmetler,1400],["Ürünler",A.urunler,1400],["Referanslar",A.referanslar,1400],["Kalite belgeleri",A.belgeler||[],1800],["Galeri",A.galeri||[],1600]];
 let live=false,pw=sessionStorage.getItem('pw')||'';const pend=new Map(),gone=new Set(),has={},urls={};let cur=1;
 const $=s=>document.querySelector(s);
 async function fit(file,max,name){const b=await createImageBitmap(file),r=Math.min(1,max/b.width),c=document.createElement('canvas');c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
@@ -13,7 +13,8 @@ async function phpApi(islem,ad,blob){const fd=new FormData();fd.append('islem',i
  try{const r=await fetch('yukle.php',{method:'POST',body:fd}),j=await r.json();return j}catch(e){return{ok:false,mesaj:'Sunucuya ulaşılamadı.'}}}
 let mode='zip';const GH=()=>JSON.parse(localStorage.getItem('gh')||'null');
 const api=(...a)=>mode==='gh'?ghApi(...a):phpApi(...a);
-const hata=async r=>'GitHub: '+((await r.json().catch(()=>({}))).message||r.status);
+const hata=async r=>{const m=(await r.json().catch(()=>({}))).message||String(r.status);
+ if(/not accessible|Forbidden|Bad credentials|Not Found/i.test(m))return 'GitHub: '+m+' → Anahtarın bu depoya "Contents: Read and write" izni olmalı (ya da depo/kullanıcı adı yanlış).';return 'GitHub: '+m};
 async function ghApi(islem,ad,blob){const c=GH();if(!c)return{ok:false,mesaj:'GitHub ayarı yok.'};
  const H={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},base='https://api.github.com/repos/'+c.owner+'/'+c.repo;
  try{if(islem==='ping'){const r=await fetch(base,{headers:H});if(!r.ok)return{ok:false,mesaj:await hata(r)};const j=await r.json();return j.permissions&&!j.permissions.push?{ok:false,mesaj:'Bu anahtarın yazma izni yok.'}:{ok:true,mesaj:'Bağlandı'}}
@@ -52,3 +53,5 @@ $('#zip').onclick=async()=>{const z=new JSZip(),f=z.folder('img');pend.forEach((
  if(gone.size)z.file('SILINECEKLER.txt','Hosting’deki img klasöründen şu dosyaları silin:\r\n\r\n'+[...gone].join('\r\n')+'\r\n');
  z.file('OKUBENI.txt','img klasörünü hosting’deki img klasörünün üzerine yazın.\r\n');
  const blob=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='img-guncelleme.zip';a.click()};
+
+(()=>{const A=window.AYAR;if(!A||!A.favicon)return;const i=new Image();i.onload=()=>{let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}l.type='image/png';l.href=i.src};i.src=A.klasor+A.favicon})();

@@ -47,3 +47,5 @@ const kutu=$('#belgeler');if(kutu)(AYAR.belgeler||[]).forEach((ad,n)=>{const a=d
 (AYAR.galeri||[]).forEach(ad=>{const i=new Image();i.className='w-full mb-4 border cursor-zoom-in';i.alt='Galeri fotoğrafı';i.style.display='none';gal.append(i);
 i.onload=()=>{i.style.display='';$('#bos').style.display='none'};i.onclick=()=>{$('#lbi').src=i.src;lb.classList.remove('hidden')};i.src=AYAR.klasor+ad});
 lb.onclick=()=>lb.classList.add('hidden');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.add('hidden')})})();
+
+(()=>{const A=window.AYAR;if(!A||!A.favicon)return;const i=new Image();i.onload=()=>{let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}l.type='image/png';l.href=i.src};i.src=A.klasor+A.favicon})();
