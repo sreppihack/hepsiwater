@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /tesekkurler.html
+Sitemap: https://www.ALANADINIZ.com/sitemap.xml
