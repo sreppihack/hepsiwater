@@ -1,0 +1,5 @@
+1) Tüm dosyaları hosting'e yükleyin (mevcut img klasörünü silmeyin, üzerine yazın).
+2) Admin panelinin anında yayın yapması için:
+   - PHP destekli hosting: yukle.php dosyasında $SIFRE = ''; satırına şifrenizi yazın.
+   - GitHub Pages: admin.html > "GitHub bağlantısı" ile bağlanın (yukle.php'ye şifre YAZMAYIN).
+3) admin.html > Ürünler: fotoğraf seçin, başlık ve açıklama yazın, üstteki "Yazıları kaydet"e basın.
