@@ -3,3 +3,6 @@
    - PHP destekli hosting: yukle.php dosyasında $SIFRE = ''; satırına şifrenizi yazın.
    - GitHub Pages: admin.html > "GitHub bağlantısı" ile bağlanın (yukle.php'ye şifre YAZMAYIN).
 3) admin.html > Ürünler: fotoğraf seçin, başlık ve açıklama yazın, üstteki "Yazıları kaydet"e basın.
+
+4) Yeni görsel yuvaları (admin.html): "Çalıştığımız markalar" (markalar1-5.png: 1 Big Water, 2 AQUA, 3 LG, 4 alkalix, 5 Waterjobs) ve "Merak edilenler görseli" (merak.png).
+5) Dükkan adresini yazmak için ayarlar.js dosyasındaki AYAR.adres satırına adresi tırnak içine yazın; İletişim sayfasında görünür.

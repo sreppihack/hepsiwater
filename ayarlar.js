@@ -95,3 +95,6 @@ AYAR.urunler = Array.from({length:100},(_,i)=>"urunler"+(i+1)+".png"); // 100 ü
 AYAR.asama = ["asama1.png","asama2.png","asama3.png","asama4.png"]; // Nasıl çalışıyoruz
 AYAR.tekadres = "tekadres.png"; // "Tek adres" bölümü görseli
 AYAR.favicon = "favicon.png"; // Sekme simgesi (img klasörüne koyun)
+AYAR.markalar = ["markalar1.png","markalar2.png","markalar3.png","markalar4.png","markalar5.png"]; // 1 Big Water, 2 AQUA, 3 LG, 4 alkalix, 5 Waterjobs
+AYAR.merak = "merak.png"; // Anasayfa "Merak edilenler" görseli
+AYAR.adres = ""; // Dükkan adresini tırnak içine yazın; İletişim sayfasında görünür

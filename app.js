@@ -20,6 +20,7 @@ const sayfa=location.pathname.split('/').pop();
 const varMi=ad=>location.protocol.startsWith('http')?fetch(A.klasor+ad,{method:'HEAD',cache:'no-cache'}).then(r=>r.ok,()=>false):new Promise(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src=A.klasor+ad});
 (A.asama||[]).forEach((ad,n)=>dene(ad,src=>$$('[data-asama="'+(n+1)+'"]').forEach(i=>i.src=src)));
 dene(A.tekadres,src=>$$('[data-tek]').forEach(i=>i.src=src));
+(A.markalar||[]).forEach((ad,n)=>dene(ad,src=>$$('[data-marka="'+(n+1)+'"]').forEach(i=>i.src=src)));dene(A.merak,src=>$$('[data-merak]').forEach(i=>i.src=src));if(A.adres)$$('[data-adres]').forEach(e=>e.textContent=A.adres);
 [['urunler','Ürün'],['referanslar','Referans çalışma']].forEach(([k,etiket])=>{if(sayfa!==k+'.html')return;
  const grid=$('.open').closest('.grid'),kartlar=[...grid.children],ornek=kartlar[0].cloneNode(true);
  const yaz=(c,t,d)=>{const b=c.querySelector('.open');b.dataset.t=t;b.dataset.d=d;b.setAttribute('aria-label',t);b.querySelector('img').alt=t;c.querySelector('h3').textContent=t;c.querySelector('p').textContent=d};
